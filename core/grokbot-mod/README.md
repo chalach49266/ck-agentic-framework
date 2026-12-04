@@ -12,10 +12,11 @@ Trigger words, a short status line, a text board, and documented launches form t
 
 - **Trigger words** (mode on). When your prompt starts with trigger words, Grok Bot gets one more line. Example:
   `race: why is the fibre coupling stuck at 5%?` gives
-  `[ck: trigger=race size=auto pattern=race models=astra+opus+grok playbook=auto]`.
+  `[ck: trigger=race size=auto pattern=race models=astra+opus+neon playbook=auto]`.
   Words: `quick do plan race check recall`, `split deep fix loop why number teach`, model words
-  `sol astra opus sonnet haiku grok composer gemini`, sizes `S M L` (upper case only). The mod reads the first line
+  `sol astra opus sonnet haiku grok neon composer fable fable-max gemini`, sizes `S M L` (upper case only). The mod reads the first line
   up to the first `:` or the first word that is not a trigger word. "Grok Bot ..." does not count as the model `grok`.
+  For Fable, name `fable` or `fable-max` with the leading trigger words.
   `/grokbot <task>` puts the same line in its first note.
 - **Status line** (mode on, every 20 s): `Grok Bot ON · sol 12m · opus 3m · grok 1m · 1 needs you`. One token per
   live run: model alias and minutes, from `agent_runs/.claims/*.json` and the ledger. "Needs you" counts, in the
@@ -39,7 +40,8 @@ Trigger words, a short status line, a text board, and documented launches form t
   `agent_runs/<slug>.sh`). A `ck-run launch` must write its slug as plain text and keep its iTerm window (no
   `--no-live`). `ck-run launch`, and the runs that `race`, `panel` and `reattach` start, get a `launch` entry in
   `agent_runs/grokbot_standin_log.md` and go on the waiting list. A launch that ck-run refuses is not watched.
-- The gate checks each shell command. Mentions of commands in ordinary text stay allowed.
+- The gate checks each shell command, including quoted launcher paths. Options such as `--help` apply to the
+  command they accompany. Mentions of commands in ordinary text stay allowed.
 - The reminder says the playbook loads ckstack (`~/PhD_local/ckstack/ck-mode/SKILL.md`). The first note attaches
   ck-mode when that file exists.
 

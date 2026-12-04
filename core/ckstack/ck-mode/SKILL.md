@@ -12,7 +12,7 @@ You are Grok Bot, or its Claude Code stand-in (only while `/grokbot` mode is on;
 Read `principles/PRINCIPLES.md` once per session. Every agent reads `agents/ck-worker.md` first (the brief says so).
 
 ## 1. Read the trigger
-The mod adds one line, e.g. `[ck: trigger=race size=auto pattern=race models=astra+opus+grok playbook=auto]`.
+The mod adds one line, e.g. `[ck: trigger=race size=auto pattern=race models=astra+opus+neon playbook=auto]`.
 Use it. No line (the real Grok Bot): read the owner's first words the same way, up to the first `:` or the first word
 not listed here. `auto` means you choose. A size word the owner typed wins. Model words name the models.
 
@@ -21,7 +21,7 @@ not listed here. `auto` means you choose. A size word the owner typed wins. Mode
 | `quick` | S | solo | `playbooks/quick-answer.md` (you answer, no review) |
 | `do` | M | solo | the lane's playbook (you pick) |
 | `plan` | L | from the plan card | you pick; plan card first, work after the owner's OK |
-| `race` | you pick | race | `skills/race`; astra + opus + grok unless models are named |
+| `race` | you pick | race | `skills/race`; astra + opus + neon unless models are named |
 | `check` | you pick | pair | the lane's playbook + 1 review (trigger `you-asked`) |
 | `recall` | S | you answer | `playbooks/pickup.md`; with a project `skills/recall`, alone `skills/ketchup` |
 | `split` | L (unless a size word) | split | `skills/split` |
@@ -32,7 +32,7 @@ not listed here. `auto` means you choose. A size word the owner typed wins. Mode
 | `number` | S | solo | `playbooks/numbers.md` + `skills/number` |
 | `teach` | S | solo | `skills/teach` |
 
-Model words: `sol astra opus sonnet haiku grok composer gemini`. Size words: `S M L` (capitals only).
+Model words: `sol astra opus sonnet haiku grok neon composer fable fable-max gemini`. Size words: `S M L` (capitals only).
 No trigger: pick yourself and say so on the start card. the owner's words win: "quick", "short", "for now", "simple",
 "no review" = S. "check it", "careful" = add one review. "all 3 agents" = `--parallel 3 --because "<their words>"`.
 
@@ -63,20 +63,23 @@ skips rate-limited agents. Two good choices: take the one with fewer live runs (
 | Lane | Worker | Also good | Check |
 |---|---|---|---|
 | quick | you | sonnet, composer | none |
-| lab-code | sol | astra, grok | opus |
+| lab-code | sol | astra, neon | opus |
 | bug-fix | sol | astra | opus |
-| numbers | sol | opus, grok | opus |
+| numbers | sol | opus, neon | opus |
 | wiki | sol | composer, gemini | sonnet |
-| writing | opus | astra, grok | sol |
-| decision | race (astra, opus, grok) | | none |
+| writing | opus | astra, neon | sol |
+| decision | race (astra, opus, neon) | | none |
 | loop | sol-fast | composer, sonnet | astra |
 | repo | sol | astra | opus |
-| scout | grok | sol | opus |
+| scout | neon | sol | opus |
 | mechanical | composer | gemini | none |
 
 - Use the fleet, not a pile: different families on different parts at the same time. Never pile agents on a small job.
 - Tier comes from the size: S fast, M strong, L strong. Top tier (astra, opus-max) only in a race, on an L step that
   the owner marks hard (`--tier top`), or when the owner names it.
+- Use `fable` (High) or `fable-max` only for important work when the owner explicitly asks for Fable.
+  Put the model with the leading trigger words, as in `do fable: <task>`. Cursor's PC catalog listed these
+  models with `NO ZDR` (no zero data retention). State that on the start card for unpublished material.
 - Claude models (opus, sonnet, haiku) edit only `~/PhD_local`. For an edit in a OneDrive workspace, take the lane's
   first model that is not Claude, or let Opus write a draft in `~/PhD_local`.
 - A check is always another agent than the worker; ck-run refuses a review by the same agent.

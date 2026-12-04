@@ -9,13 +9,13 @@ disable-model-invocation: true
 **Word**: `split`. **Size** L unless the owner gave one (L: 3 runs live at once, 6 runs).
 S or M: the parts run one after another, unless the owner's words ask for parallel
 (`--parallel N --because "<their words>"`).
-Example: Sol writes the counter code, Grok reads the SPCM datasheet, Opus writes the wiki text.
+Example: Sol writes the counter code, Neon reads the SPCM datasheet, Opus writes the wiki text.
 
 ## Steps
 1. Plan card `~/PhD_local/agent_runs/<name>_plan.md`: the parts; who does each (by lane); which files each part owns
    (no two parts share a file); the merge; the one check; a block diagram; the line
    `budget: runs=6 parallel=3 reviews=2 fixes=2 wall_min=180` (change it as needed). the owner OKs it.
-2. Open: `ck-run ask open --words "<the owner verbatim>" --size L --title "<the goal in your words>" --pattern split --models sol,grok,opus --project <name> --plan ~/PhD_local/agent_runs/<name>_plan.md`
+2. Open: `ck-run ask open --words "<the owner verbatim>" --size L --title "<the goal in your words>" --pattern split --models sol,neon,opus --project <name> --plan ~/PhD_local/agent_runs/<name>_plan.md`
 3. One brief per part: `~/PhD_local/agent_runs/<ask>-part<n>_prompt.md`, each with "Do only this" for that part.
 4. Launch each part (from its task folder):
    `ck-run launch <ask>-part<n> run --model <alias> --workspace devfab|nv|washu --title "<part title>" --ask <ask> [--write-scope <its folder>] [--claim <file>]`

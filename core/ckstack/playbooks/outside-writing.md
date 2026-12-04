@@ -2,8 +2,8 @@
 
 **When**: anything that leaves the lab: VC and AQS material, slides, a paper, a patent, emails, quotes, purchases.
 **Trigger**: `do`, or `deep` for a panel. **Size** L (a short email: M). **Pattern** solo + a review; panel on `deep`.
-**Lane** `writing`: opus drafts; also astra, grok; sol checks claims and numbers; grok checks sources.
-Opus edits only `~/PhD_local`: it drafts there, or astra or grok write the file inside a OneDrive workspace.
+**Lane** `writing`: opus drafts; also astra, neon; sol checks claims and numbers; neon checks sources.
+Opus edits only `~/PhD_local`: it drafts there, or astra or neon write the file inside a OneDrive workspace.
 **Read first**: `~/PhD_local/grok-bot-skills/phd-wiki-rules/SKILL.md` (AQS material lives in the NV workspace).
 **Proof needed**: every number is measured, simulated locally, or from a paper or datasheet, with its reference.
 **Review**: always one, `--trigger leaves-lab`.
@@ -13,7 +13,7 @@ Opus edits only `~/PhD_local`: it drafts there, or astra or grok write the file 
    `ck-run ask open ... --size L --plan <file>`.
 2. Opus drafts, one page first.
 3. Review: `ck-run launch <ask>-review-codex review <run> --by codex --model sol --trigger leaves-lab --ask <ask> --focus "every number and claim: what is its source?"`
-   (codex wrote it: review with `--by cursor --model grok` instead). the owner said `deep`: `skills/panel`.
+   (codex wrote it: review with `--by cursor --model neon` instead). the owner said `deep`: `skills/panel`.
 4. Nothing is sent. the owner sends, posts, submits and buys.
 
 ## the owner's rules for writing

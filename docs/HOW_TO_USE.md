@@ -75,7 +75,7 @@ Start your message with a trigger word, then `:` and the task. Example: `race: w
 | `quick` | S | solo | Grok Bot answers itself, no review |
 | `do` | M | solo | one agent in the right lane |
 | `plan` | L | from the plan | a plan card first; work starts after your OK |
-| `race` | Grok Bot picks | race | astra + opus + grok on the same task, one merged answer |
+| `race` | Grok Bot picks | race | astra + opus + neon on the same task, one merged answer |
 | `check` | Grok Bot picks | pair | one agent, then one review |
 | `recall` | S | answer | catch up on a project |
 | `split` | L | split | parts to different agents at once |
@@ -86,7 +86,7 @@ Start your message with a trigger word, then `:` and the task. Example: `race: w
 | `number` | S | solo | check one number and its source |
 | `teach` | S | solo | explain a topic |
 
-- Model words name the models: `sol astra opus sonnet haiku grok composer gemini`.
+- Model words name the models: `sol astra opus sonnet haiku grok neon composer fable fable-max gemini`.
 - Size words: `S`, `M`, `L` (capitals only). Your words win: "quick", "short", "for now", "no review" = S.
   "check it", "careful" = add one review. "all 3 agents" = 3 at once.
 - No trigger word: Grok Bot picks and says so on the start card.

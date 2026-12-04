@@ -3,7 +3,7 @@
 **When**: data analysis and numbers: fits, PSD lines, noise floor, sensitivity, Rabi frequency, coupling, a dose.
 **Trigger**: `number` (S: one number explained, see `skills/number`) or `do` (M: an analysis).
 **Size and pattern**: S solo. M solo: Sol writes the code; Opus may explain the meaning in a second run. L: split.
-**Lane** `numbers`: sol; also opus, grok; opus checks.
+**Lane** `numbers`: sol; also opus, neon; opus checks.
 **Read first**: `~/PhD_local/grok-bot-skills/nv-magnetometer-code/SKILL.md` (sensitivity, lock-in, ODMR),
 `~/PhD_local/grok-bot-skills/phd-wiki-rules/SKILL.md`.
 **Proof needed**: each number comes from the owner's data (tag `measured`) or a local sim (tag `simulated`), with the

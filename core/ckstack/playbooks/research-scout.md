@@ -2,15 +2,15 @@
 
 **When**: literature, datasheets, vendor pages, standards; "where did this come from"; "is there a paper on this".
 **Trigger**: `why` (S), `race` for a hard open question (`skills/race`). **Pattern** solo.
-**Lane** `scout`: grok; sol also good (web search is on since 2026-11-05); opus checks and writes the summary.
+**Lane** `scout`: neon; sol also good (web search is on since 2026-11-05); opus checks and writes the summary.
 **Read first**: `~/PhD_local/grok-bot-skills/phd-wiki-rules/SKILL.md` (what the wiki already says; where answers go).
 **Proof needed**: desk check, with a source for every claim.
 
 ## Steps
 1. Look at what exists first: `decisions[]` in past results (`ck-run show <run>`, `ck-run thread <run>`), the wiki,
    git log, the router PROGRESS.md. Often no agent is needed (`skills/why`).
-2. A scout run, auto mode (the normal mode; `--mode read` makes grok wait for approval, the owner 2026-11-15):
-   `ck-run launch <ask>-scout run --model grok --workspace devfab|nv --title "<title>" --ask <ask>`
+2. A scout run, auto mode (the normal mode; `--mode read` makes cursor wait for approval, the owner 2026-11-15):
+   `ck-run launch <ask>-scout run --model neon --workspace devfab|nv --title "<title>" --ask <ask>`
 3. Every claim has a source: a URL, a DOI with the figure or equation, or a datasheet with the page.
 4. The vendor's curve beats the vendor's summary. Read the plot at the point that matters (e.g. the weakest
    wavelength in the band). Check every model in a product family.

@@ -3,7 +3,7 @@
 **When**: code that runs lab instruments or reads their data: SPCM and DAQ counting, laser control, the IMU logger,
 lock-in and ODMR, instrument control windows.
 **Trigger**: `do` (a broken thing: `fix`, see `bug-fix.md`). **Size** M (L when it has parts). **Pattern** pair.
-**Lane** `lab-code`: sol writes; astra for the hard part; grok also good; opus checks.
+**Lane** `lab-code`: sol writes; astra for the hard part; neon also good; opus checks.
 **Read first**: `~/PhD_local/grok-bot-skills/nv-magnetometer-code/SKILL.md` (NV code, lock-in, ODMR, sensitivity),
 `~/PhD_local/grok-bot-skills/phd-wiki-rules/SKILL.md` (where notes go).
 **Proof needed**: fake data or tests. The hardware test is the owner's move.

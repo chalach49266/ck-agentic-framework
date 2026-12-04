@@ -7,7 +7,7 @@ disable-model-invocation: true
 # panel
 
 **Word**: `deep`. **Use**: writing that leaves the lab, L steps, or when the owner says deep.
-**Lenses**: claude (Opus) = physics and claims; codex (Sol) = code and numbers; cursor (Grok) = sources.
+**Lenses**: claude (Opus) = physics and claims; codex (Sol) = code and numbers; cursor (Neon) = sources.
 **Budget**: every reviewer is one review. An L ask holds 2. For 3, put `reviews=3` in the plan's budget line, or ask
 the owner to go over (`--over "<the owner's words>"`).
 

@@ -3,7 +3,7 @@
 v0, written 2026-11-05 23:25 CST for ck-run v4. Home: `~/PhD_local/ckstack`.
 
 ckstack is the rulebook for the owner's bots: Grok Bot, its Claude Code stand-in, and every agent that ck-run starts
-(Codex, Claude, Cursor with Grok or Composer, agy with Gemini). It has one router (`ck-mode`), 12 principles,
+(Codex, Claude, Cursor with Neon, Grok or Composer, agy with Gemini). It has one router (`ck-mode`), 12 principles,
 12 playbooks for lab work, 13 small skills, and one brief every agent reads first. ck-run enforces the budgets, review
 reasons and proof levels; ckstack says how to use them. The ideas come from pstack and the Cursor plugins (see
 Credits), rebuilt around the owner's own rules and domain skills.
@@ -29,7 +29,7 @@ Or start with a word:
 | `quick` | one short answer, no review | `playbooks/quick-answer.md` |
 | `do` | one agent does one job | the lane's playbook |
 | `plan` | a plan card first; work after your OK | the lane's playbook |
-| `race` | Astra + Opus + Grok 4.7 on one question, one merged answer | `skills/race` |
+| `race` | Astra + Opus + Neon on one question, one merged answer | `skills/race` |
 | `check` | one review from another family | the lane's check |
 | `recall` | catch me up; what waits for me | `playbooks/pickup.md`, `skills/recall`, `skills/ketchup` |
 | `split` | parts run in parallel on different agents | `skills/split` |
@@ -40,7 +40,7 @@ Or start with a word:
 | `number` | what else this number could be, and what limits it | `skills/number`, `playbooks/numbers.md` |
 | `teach` | explain it so I understand it | `skills/teach` |
 
-Put model words with the leading triggers, before `:` or the task text: `sol astra opus sonnet haiku grok composer gemini`.
+Put model words with the leading triggers, before `:` or the task text: `sol astra opus sonnet haiku grok neon composer fable fable-max gemini`.
 Size words: `S M L`.
 ```
 quick: <question>

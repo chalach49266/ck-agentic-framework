@@ -10,7 +10,7 @@ Why: a narrow documentation request can grow beyond its scope. Example: keep one
 
 **2. Use the fleet, not a pile.** Different model families work on different parts at the same time. Never pile agents
 on one small job. Why: the owner pays for several strong families; sending all work to one wastes the rest and empties
-one quota. Example: Sol codes the counter while Grok reads the datasheet and Opus writes the wiki page. Enforced: lanes
+one quota. Example: Sol codes the counter while Neon reads the datasheet and Opus writes the wiki page. Enforced: lanes
 in `config/models.json`, `ck-run route --lane`, the `parallel` budget.
 
 **3. Explain the number.** For each number, say what else it could be measuring and what limits it. Why: a number with
