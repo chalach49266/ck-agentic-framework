@@ -28,6 +28,8 @@ Agent runs stay in the terminal host used by their caller: Herdr or WSL, without
   processes' env: `CK_LIVE_HOST=herdr|wsl` (ck-herdr sets herdr), else `HC_TERMINAL_ID` (herdr-core sets it in
   every Herdr terminal; `gb.cmd`, `cdev.cmd`, `cnv.cmd`, `grokbot.cmd`, `phd.cmd` forward it into WSL via WSLENV)
   = Herdr; else = tmux + Windows Terminal.
+- The router passes the selected Herdr caller as the parent. Runs split in that caller's tab even when
+  the caller was opened without `ck-herdr` space and tab labels.
 - **Follow-ups** go to the side that owns the run: session `%7` = tmux, `t12` = Herdr. Herdr window ids start at
   5000, tmux ones below. An ask window on the other side counts as closed, so the next run opens on this side.
 - Force a side for one session: `CK_LIVE_HOST=wsl claude` (or `herdr`). Back to Herdr only: `live.osascript` =

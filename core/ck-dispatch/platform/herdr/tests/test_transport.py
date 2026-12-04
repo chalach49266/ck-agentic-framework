@@ -4,6 +4,7 @@ import contextlib
 from importlib.machinery import SourceFileLoader
 from importlib.util import module_from_spec, spec_from_loader
 import io
+import json
 import os
 from pathlib import Path
 import shlex
@@ -20,6 +21,35 @@ loader.exec_module(transport)
 
 
 class WindowsHerdr(unittest.TestCase):
+    def test_unlabelled_caller_gets_a_child_pane(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            script = root / "live.sh"
+            hc_json = mock.Mock(side_effect=[(0, {"labels": {}}), (0, {"address": "t-child"})])
+            with mock.patch.dict(os.environ, {"CK_HERDR_PARENT": "t-caller"}), mock.patch.multiple(
+                transport, STATE_DIR=str(root), RUNS_DIR=str(root / "runs"),
+                ensure_app=mock.Mock(return_value="no Herdr window"),
+                live_terminals=mock.Mock(return_value=[{"address": "t-caller", "name": "shell"}]),
+                hc_json=hc_json,
+                place_pane=mock.Mock(return_value="split"),
+            ), contextlib.redirect_stdout(io.StringIO()):
+                rc = transport.start(shlex.join(["/bin/bash", str(script)]), "CK · codex · Test", "5000", 1, True)
+                placed = transport.place_pane.call_args.args
+            self.assertEqual(rc, 0)
+            self.assertEqual(hc_json.call_args_list[0].args, ("get", "t-caller"))
+            launch = hc_json.call_args.args
+            self.assertEqual(launch[launch.index("--parent") + 1], "t-caller")
+            self.assertEqual(placed[1:], ("t-child", "t-caller"))
+            self.assertEqual(json.loads((root / "live-host.json").read_text()),
+                             {"host": "herdr:t-caller", "terminal": "t-child"})
+
+    def test_missing_caller_is_not_used_as_parent(self):
+        with mock.patch.dict(os.environ, {"CK_HERDR_PARENT": "t-caller"}), mock.patch.multiple(
+            transport, live_terminals=mock.Mock(return_value=[{"address": "t-caller"}]),
+            hc_json=mock.Mock(return_value=(1, None)),
+        ):
+            self.assertIsNone(transport.grokbot_parent())
+
     def test_cursor_status_with_quoted_run_path(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

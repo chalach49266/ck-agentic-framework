@@ -187,10 +187,17 @@ def grokbot_parent():
     best = None
     for t in cands:
         rc, d = hc_json("get", t["address"])
-        labels = (d or {}).get("labels", {}) if rc == 0 and isinstance(d, dict) else {}
+        if rc != 0 or not isinstance(d, dict):
+            continue
+        labels = d.get("labels") or {}
         space, tab = labels.get("herdr.space"), labels.get("herdr.tab")
-        if space and tab and (best is None or (d.get("created_ms") or 0) > best[3]):
-            best = (t["address"], space, tab, d.get("created_ms") or 0)
+        if want:
+            # The router can select a caller that was opened without ck-herdr's labels.
+            # Pane placement uses its address. The fallback values are for launcher state only.
+            space, tab = space or "caller", tab or t["address"]
+        created = d.get("created_ms") or 0
+        if space and tab and (best is None or created > best[3]):
+            best = (t["address"], space, tab, created)
     return best[:3] if best else None
 
 
