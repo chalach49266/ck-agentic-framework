@@ -395,7 +395,7 @@ test('trigger words: the first words give size, pattern, models and playbook', (
   expect(line('quick: how do I wire the SPCM to the DAQ?')).toBe('[ck: trigger=quick size=S pattern=solo models=auto playbook=quick-answer]')
   expect(line('do sol: note the SPCM kit as a wiki page')).toBe('[ck: trigger=do+sol size=M pattern=solo models=sol playbook=auto]')
   expect(line('fix: spcm_counter.py drops counts at high rate')).toBe('[ck: trigger=fix size=M pattern=auto models=auto playbook=bug-fix]')
-  expect(line('race: why is the fibre coupling stuck at 5%?')).toBe('[ck: trigger=race size=auto pattern=race models=astra+opus+grok playbook=auto]')
+  expect(line('race: why is the fibre coupling stuck at 5%?')).toBe('[ck: trigger=race size=auto pattern=race models=astra+opus+neon playbook=auto]')
   expect(line('plan split: SPCM bring-up kit for the lab PC')).toBe('[ck: trigger=plan+split size=L pattern=split models=auto playbook=auto]')
   expect(line('loop astra: raise the omega-loop Rabi frequency to the spec target')).toBe('[ck: trigger=loop+astra size=L pattern=loop models=astra playbook=design-loop]')
   expect(line('deep: the AQS 1-pager numbers before I send it')).toBe('[ck: trigger=deep size=auto pattern=panel models=auto playbook=auto]')
@@ -408,9 +408,10 @@ test('trigger words: the first words give size, pattern, models and playbook', (
   // a size word wins; split is L unless a size is given; named models replace the race default
   expect(line('split M: two scripts')).toBe('[ck: trigger=split+M size=M pattern=split models=auto playbook=auto]')
   expect(line('race sol grok: which bonding layer?')).toBe('[ck: trigger=race+sol+grok size=auto pattern=race models=sol+grok playbook=auto]')
+  expect(line('race neon: which bonding layer?')).toBe('[ck: trigger=race+neon size=auto pattern=race models=neon playbook=auto]')
   expect(line('L: the whole bring-up')).toBe('[ck: trigger=L size=L pattern=auto models=auto playbook=auto]')
   // a word that asks for more agents wins over solo; words in any case; model words alone
-  expect(line('quick race: x')).toBe('[ck: trigger=quick+race size=S pattern=race models=astra+opus+grok playbook=quick-answer]')
+  expect(line('quick race: x')).toBe('[ck: trigger=quick+race size=S pattern=race models=astra+opus+neon playbook=quick-answer]')
   expect(line('Quick: hi')).toBe('[ck: trigger=quick size=S pattern=solo models=auto playbook=quick-answer]')
   expect(line('grok: scout the datasheets')).toBe('[ck: trigger=grok size=auto pattern=auto models=grok playbook=auto]')
   // no trigger: sizes are upper case only, "Grok Bot" is the bot, the scan stops at the first other word, first line only
@@ -437,7 +438,7 @@ test('mode on: a prompt that starts with trigger words gets one [ck: ...] line a
   expect(note).toContain(`loads ckstack (${HOME}/PhD_local/ckstack/ck-mode/SKILL.md)`)
   expect(note.split('\n')).toEqual([
     expect.stringContaining('a [ck: ...] line follows'),
-    '[ck: trigger=race size=auto pattern=race models=astra+opus+grok playbook=auto]',
+    '[ck: trigger=race size=auto pattern=race models=astra+opus+neon playbook=auto]',
   ])
   const ckLines = () => (w.submitted.at(-1)?.context ?? []).join('\n').split('\n').filter(l => l.startsWith('[ck: trigger='))
   await $.prompt.submit(typed('what changed today?'))
@@ -717,7 +718,7 @@ test('ck-run race: its runs are found, logged, and wake once when all of them ha
   const out = (alias: string) => `${AR}/A-EXAMPLE-4-race-${alias}.out`
   // what ck-run race does: one launch per model, each with its prompt copy, .sh and .out
   w.onBash = () => {
-    for (const alias of ['astra', 'opus', 'grok']) {
+    for (const alias of ['astra', 'opus', 'neon']) {
       w.files.set(`${AR}/A-EXAMPLE-4-race-${alias}_prompt.md`, 'why?\n')
       w.files.set(`${AR}/A-EXAMPLE-4-race-${alias}.sh`, '#!/bin/bash\n')
       w.files.set(out(alias), '')
@@ -738,7 +739,7 @@ test('ck-run race: its runs are found, logged, and wake once when all of them ha
   expect(standin(w)).toContain('· result · A-EXAMPLE-4-race-opus')
   expect(w.notes).toEqual(['race A-EXAMPLE-4: A-EXAMPLE-4-race-astra, A-EXAMPLE-4-race-opus finished, exit 0 / 0 (1 still running)'])
   expect(wakes(w)).toEqual([
-    '[ck-run] race A-EXAMPLE-4: A-EXAMPLE-4-race-astra (exit 0), A-EXAMPLE-4-race-opus (exit 0) finished; still running: A-EXAMPLE-4-race-grok. ' +
+    '[ck-run] race A-EXAMPLE-4: A-EXAMPLE-4-race-astra (exit 0), A-EXAMPLE-4-race-opus (exit 0) finished; still running: A-EXAMPLE-4-race-neon. ' +
       'Read ~/PhD_local/agent_runs/A-EXAMPLE-4-race-astra.out, ~/PhD_local/agent_runs/A-EXAMPLE-4-race-opus.out now if useful; ' +
       'write the finish card only after the last run ends (one more wake comes then).',
   ])
@@ -746,11 +747,11 @@ test('ck-run race: its runs are found, logged, and wake once when all of them ha
   expect(wakes(w).length).toBe(1) // never twice for the same run
 
   // the last one ends: one notification and one wake for the race
-  w.files.set(out('grok'), 'ck-run exit=3\n')
+  w.files.set(out('neon'), 'ck-run exit=3\n')
   await w.clock.advance(20_000)
   expect(w.notes.at(-1)).toBe('race A-EXAMPLE-4: 3 runs finished, exit 0 / 3 / 0')
   expect(wakes(w).at(-1)).toBe(
-    '[ck-run] race A-EXAMPLE-4 finished: A-EXAMPLE-4-race-astra (exit 0), A-EXAMPLE-4-race-grok (exit 3), A-EXAMPLE-4-race-opus (exit 0). ' +
+    '[ck-run] race A-EXAMPLE-4 finished: A-EXAMPLE-4-race-astra (exit 0), A-EXAMPLE-4-race-neon (exit 3), A-EXAMPLE-4-race-opus (exit 0). ' +
       'Read their .out files in ~/PhD_local/agent_runs/, then write the finish card (ck-run ask close) or the next step.',
   )
   await w.clock.advance(40_000)
@@ -905,8 +906,14 @@ test('model words count anywhere in the first line; commas and "and" do not cut 
   expect(parseTriggers('race sol and grok: which bonding layer?')?.models).toEqual(['sol', 'grok'])
   expect(parseTriggers('do: note the SPCM kit as a wiki page with sol')?.models).toEqual(['sol'])
   expect(parseTriggers('quick, how do I wire the SPCM to the DAQ?')?.words).toEqual(['quick'])
-  expect(parseTriggers('race: ask Grok Bot why')?.models).toEqual(['astra', 'opus', 'grok'])
+  expect(parseTriggers('race: ask Grok Bot why')?.models).toEqual(['astra', 'opus', 'neon'])
   expect(parseTriggers('how do I use sol here?')).toBeNull()
+})
+
+test('Fable requires an explicit leading model word', () => {
+  expect(parseTriggers('do fable: review the decision')?.models).toEqual(['fable'])
+  expect(parseTriggers('do fable-max: review the decision')?.models).toEqual(['fable-max'])
+  expect(parseTriggers('do: summarize the fable')?.models).toEqual([])
 })
 
 test('the status line takes its "needs you" count from ck-run board', async ($, on) => {

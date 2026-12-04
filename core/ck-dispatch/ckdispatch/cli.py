@@ -21,8 +21,8 @@ ASK_HELP = ("the ask this run belongs to (A-MMDD-N, from `ck-run ask open`). Req
             "its size sets the budget, the default tier and the default --timeout")
 OVER_HELP = ("the owner's words that allow ONE dispatch over the ask's budget (logged as over_budget approved). Never "
              "passes guards, claims, the andon or a safety rule")
-MODEL_HELP = ("a model alias (sol, sol-fast, astra, opus, opus-max, sonnet, haiku, grok, composer, gemini; see ck-run "
-              "models), which also picks the agent, or a raw model id for --agent")
+MODEL_HELP = ("a model alias (sol, sol-fast, sol-max, astra, opus, opus-max, sonnet, haiku, grok, neon, composer, "
+              "fable, fable-max, gemini; see ck-run models), which also picks the agent, or a raw model id for --agent")
 TIER_HELP = "fast, strong or top: the model is the agent's tier model (ck-run models). Default: from the ask size, else strong"
 # v4 extension commands (BUILD_SPEC_v4 10.1): each module's register(sub); a module that is not there is skipped
 EXTENSIONS = ("launch", "reattach", "views", "policy", "andon", "loop", "patterns", "talk", "messages")

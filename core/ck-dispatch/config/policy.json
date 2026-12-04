@@ -147,7 +147,7 @@
     "id": "fleet-lanes",
     "date": "2026-11-05",
     "words": "REDACTED: historical user wording omitted from the portable kit.",
-    "rule": "Fleet lanes: Sol for code, Opus for writing, Grok 4.7 for scouting and third views, Astra for hard steps and races; Composer, Sonnet and Gemini Flash for fast jobs.",
+    "rule": "Fleet lanes: Sol for code, Opus for writing, Neon for scouting and third views, Astra for hard steps and races; Composer, Sonnet and Gemini Flash for fast jobs. See fleet-neon for the updated defaults.",
     "enforced_by": "config/models.json (aliases, tiers, lanes), ck-run route --lane",
     "source": "Portable policy snapshot; see rule and enforced_by.",
     "expect": {
@@ -167,7 +167,7 @@
       "race_default": [
         "astra",
         "opus",
-        "grok"
+        "neon"
       ]
     }
   },
@@ -263,6 +263,14 @@
     "words": "REDACTED: historical user wording omitted from the portable kit.",
     "rule": "Build all of v4 in one go, not only phase 0.",
     "enforced_by": "none (a build decision)",
+    "source": "Portable policy snapshot; see rule and enforced_by."
+  },
+  {
+    "id": "fleet-neon",
+    "date": "2026-11-22",
+    "words": "REDACTED: historical user wording omitted from the portable kit.",
+    "rule": "Use Astra at xhigh and normal speed, and Sol and Sol Max at max effort. Cursor uses Neon (gemini-4-neon-high) for the strong and top tiers, for scouting, and alongside Astra and Opus in the default race. Grok remains an explicit alias.",
+    "enforced_by": "config/models.json, patterns.DEFAULT_RACE, flags.CODEX_SPEED_CONFIG, guards.ALLOWED_CONFIG_OVERRIDES; checked by fleet-lanes expect.race_default",
     "source": "Portable policy snapshot; see rule and enforced_by."
   }
 ]

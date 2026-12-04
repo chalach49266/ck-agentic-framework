@@ -37,9 +37,12 @@ const RULES: ReadonlyMap<string, Rule> = new Map<string, Rule>([
   ['teach', { size: 'S', playbook: 'teach' }],
 ])
 
-export const MODEL_WORDS: readonly string[] = ['sol', 'astra', 'opus', 'sonnet', 'haiku', 'grok', 'composer', 'gemini']
+const FABLE_ALIASES = ['fable', 'fable-max']
+export const MODEL_WORDS: readonly string[] = [
+  'sol', 'astra', 'opus', 'sonnet', 'haiku', 'grok', 'neon', 'composer', ...FABLE_ALIASES, 'gemini',
+]
 // config/models.json race_default in ck-dispatch (BUILD_SPEC_v4 section 6)
-export const RACE_MODELS: readonly string[] = ['astra', 'opus', 'grok']
+export const RACE_MODELS: readonly string[] = ['astra', 'opus', 'neon']
 const SIZES: readonly string[] = ['S', 'M', 'L']
 // "race sol and grok", "race sol, grok": joiners between model words do not end the leading words
 const JOINERS = new Set(['and', 'or', 'vs', '&', '+'])
@@ -62,9 +65,10 @@ export function parseTriggers(text: string): Triggers | null {
     else break
   }
   if (words.length === 0) return null
-  // The cheat sheet says model words work anywhere in the first line (audit 2026-11-06).
+  // Fable requires an explicit leading model word so a mention in the task does not select it.
   const line = first.split(/\s+/).map(t => clean(t).toLowerCase())
-  const anywhere = line.filter((w, i) => MODEL_WORDS.includes(w) && !(w === 'grok' && /^bots?$/.test(line[i + 1] ?? '')))
+  const anywhere = line.filter((w, i) => MODEL_WORDS.includes(w) && !FABLE_ALIASES.includes(w)
+    && !(w === 'grok' && /^bots?$/.test(line[i + 1] ?? '')))
   const rules = words.map(w => RULES.get(w)).filter((r): r is Rule => r !== undefined)
   // A size word wins; else the first word that implies a size.
   const size = (words.find(w => SIZES.includes(w)) as Size | undefined) ?? rules.find(r => r.size)?.size ?? 'auto'

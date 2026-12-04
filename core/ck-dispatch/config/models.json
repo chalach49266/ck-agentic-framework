@@ -78,6 +78,20 @@
    "tier": "fast",
    "family": "cursor"
   },
+  "fable": {
+   "agent": "cursor",
+   "model": "claude-fable-5-2-high",
+   "effort": null,
+   "tier": "strong",
+   "family": "anthropic"
+  },
+  "fable-max": {
+   "agent": "cursor",
+   "model": "claude-fable-5-2-max",
+   "effort": null,
+   "tier": "top",
+   "family": "anthropic"
+  },
   "gemini": {
    "agent": "agy",
    "model": null,
@@ -227,10 +241,10 @@
    "cli": "codex-cli 0.166.0",
    "model_flag": "-m <model>",
    "models": [
-    "gpt-6.1-sol",
-    "gpt-6-astra"
+    "gpt-6.2-sol",
+    "gpt-6.2-astra"
    ],
-   "models_source": "model catalog strings in the installed codex binary; ~/.codex/config.toml model = gpt-6.1-sol, profile complex = gpt-6-astra",
+   "models_source": "PC Codex model catalog, 2026-11-19. The earlier CLI check used gpt-6.1-sol and gpt-6-astra.",
    "effort_flag": "-c model_reasoning_effort=\"<level>\"",
    "efforts": [
     "low",
@@ -277,6 +291,11 @@
     "gemini-4-neon-high",
     "gemini-4-neon-xhigh"
    ],
+   "fable_5_2": [
+    "claude-fable-5-2-high",
+    "claude-fable-5-2-max"
+   ],
+   "fable_note": "The PC agent --list-models catalog listed these slugs on 2026-11-16 with NO ZDR (no zero data retention). Live use is UNVERIFIED. Select fable or fable-max only on the owner's explicit request.",
    "efforts": [],
    "note": "agent --list-models has no plain grok-4.7 slug: the effort is part of the slug. The grok alias uses grok-4.7-high (strong tier = Grok 4.7 at high effort, Framework v4 rev2 1.1). No bracket parameters are used. 2026-11-22 (the owner): the cursor default is now neon = gemini-4-neon-high, not grok-4.7-high; grok stays an alias."
   },

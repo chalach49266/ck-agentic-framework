@@ -22,7 +22,7 @@ class TestModelsJson(unittest.TestCase):
     def test_file_has_every_alias_tier_lane_of_the_spec(self):
         m = models.load()
         self.assertEqual(set(m["aliases"]), {"sol", "sol-fast", "sol-max", "astra", "opus", "opus-max", "sonnet", "haiku",
-                                             "grok", "neon", "composer", "gemini"})
+                                             "grok", "neon", "composer", "fable", "fable-max", "gemini"})
         self.assertEqual(m["tiers"]["codex"], {"fast": "sol-fast", "strong": "sol", "top": "astra"})
         self.assertEqual(m["tiers"]["claude"], {"fast": "sonnet", "strong": "opus", "top": "opus-max"})
         self.assertEqual(m["size_tier"], {"S": "fast", "M": "strong", "L": "strong"})
@@ -38,10 +38,14 @@ class TestModelsJson(unittest.TestCase):
 
     def test_cursor_slugs_come_from_the_verified_list(self):
         m = models.load()
-        listed = m["_verified"]["cursor"]["grok_4_7"] + m["_verified"]["cursor"]["composer_2_5"]
-        for name in ("grok", "composer"):
-            self.assertIn(m["aliases"][name]["model"], listed)
-            self.assertNotIn("[", m["aliases"][name]["model"])  # no invented bracket parameters
+        cursor = m["_verified"]["cursor"]
+        sources = {"grok": "grok_4_7", "composer": "composer_2_5", "neon": "gemini_4_neon",
+                   "fable": "fable_5_2", "fable-max": "fable_5_2"}
+        for name, source in sources.items():
+            with self.subTest(alias=name):
+                slug = m["aliases"][name]["model"]
+                self.assertIn(slug, cursor[source])
+                self.assertNotIn("[", slug)  # no invented bracket parameters
 
     def test_every_alias_effort_is_verified_or_reported(self):
         m = models.load()
@@ -89,6 +93,8 @@ class TestResolve(unittest.TestCase):
         self.assertEqual(models.resolve("codex", size="S", pattern="race")["alias"], "astra")  # race: top
         self.assertEqual(models.resolve("codex", None, "fast")["alias"], "sol-fast")
         self.assertEqual(models.resolve("codex", None, "fast")["effort"], "low")
+        self.assertEqual(models.resolve("cursor")["alias"], "neon")
+        self.assertEqual(models.resolve("cursor", None, "top")["alias"], "neon")
         self.assertEqual(models.resolve("claude", None, "top")["effort"], "xhigh")
         r = models.resolve("agy", size="L")
         self.assertEqual((r["alias"], r["model"], r["effort"]), ("gemini", None, None))

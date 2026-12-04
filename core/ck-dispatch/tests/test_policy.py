@@ -9,6 +9,7 @@ import json
 import os
 import re
 import unittest
+from datetime import date
 from unittest import mock
 
 from helpers import REPO
@@ -21,7 +22,7 @@ from ckdispatch.errors import Refused
 SPEC = os.path.join(os.path.dirname(REPO), "BUILD_SPEC_v4.md")  # staging only; skipped when it is not there
 REQUIRED_IDS = ["D1", "D2", "D3", "D4", "auto-mode", "cursor-allow-all", "agy-edit", "agy-auto-dirs", "auto-readonly",
                 "parallel-runs", "auto-claims", "git-push-pip", "word-only-notes", "web-search", "post-review-off",
-                "sizes-budgets", "fleet-lanes", "triggers"]
+                "sizes-budgets", "fleet-lanes", "fleet-neon", "triggers"]
 
 
 def sha(path):
@@ -45,7 +46,7 @@ class TestPolicyFile(unittest.TestCase):
             for k in policy.KEYS:
                 self.assertIsInstance(d[k], str, (d["id"], k))
                 self.assertTrue(d[k].strip(), (d["id"], k))
-            self.assertRegex(d["date"], r"^2026-11-0[2-5]$")
+            self.assertEqual(date.fromisoformat(d["date"]).isoformat(), d["date"])
         self.assertEqual([d["date"] for d in decisions], sorted(d["date"] for d in decisions))
 
     def test_portable_snapshot_redacts_historical_words(self):
@@ -190,7 +191,7 @@ class TestDrift(PolicyCase):
         found = policy._fleet(policy.Ctx(self.fx.cfg, models_path=p), d)
         self.assertTrue(any("has no lane lab-code" in t for t in found), found)
         self.assertIn("lane quick names ghost, which is not a model alias", found)
-        self.assertIn("race_default is ['sol'], approved ['astra', 'opus', 'grok']", found)
+        self.assertIn("race_default is ['sol'], approved ['astra', 'opus', 'neon']", found)
 
 
 class TestRulesTable(PolicyCase):
