@@ -20,7 +20,8 @@ PATTERNS = [
         r"\.ssh/|\.gnupg|\.aws/|\.netrc|\.pgpass|\.grokbot/|\.tidy3d/|\.codex/auth\.json|"
         r"\.claude/\.credentials|Library/Keychains|\bid_(rsa|ed25519|ecdsa)\b|"
         r"security\s+(find|dump)-(generic|internet)-password|\bprintenv\b|local-exec-daemon-credential|"
-        r"(^|[\s/'\"])\.env(\.[A-Za-z]+)?($|[\s'\"])|_history\b", re.I)),
+        r"(^|[\s/'\"])\.env(\.[A-Za-z]+)?($|[\s'\"])|(?<![\w.-])\.[\w-]+_history\b|"
+        r"(?:\b|\\[nrt])(?:api[_-]?key|password)\s*=\s*\S+|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----", re.I)),
     ("cloud_sim", re.compile(r"\bweb\.(run|upload|start|run_async)\s*\(|tidy3d\.web\b|\bBatch\s*\(|flexcompute", re.I)),
     ("push_send", re.compile(
         r"\bgit\s+push\b|\bgh\s+(pr|release|repo|api|gist|issue)\b|\bwrangler\s+(deploy|publish|pages)\b|"
