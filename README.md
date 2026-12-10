@@ -43,7 +43,7 @@ More diagrams: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 | `core/skills/` | lab domain skills (ex grok-bot-skills repo) | `~/PhD_local/grok-bot-skills` |
 | `setup/common/` | Claude plugin list, marketplaces, settings keys, plugin prefs, placeholder list, `smoke.sh` | `~/.claude/...` |
 | `setup/windows/` | `setup.cmd` (Windows side), `setup.sh` + `setup_support.py` (WSL side), `.cmd` shortcuts, Herdr layout, mods, settings, keys, themes | `%USERPROFILE%\.local\bin`, `%USERPROFILE%\.config\herdr-app`, WSL home |
-| `setup/mac/` | Mac installer, zsh shortcuts, portable Herdr preferences | Mac home |
+| `setup/mac/` | Mac installer, zsh shortcuts, portable Herdr preferences and file tools (Files panel, editor, viewers, PhotonForge GDS viewer: [`docs/HERDR_FILE_TOOLS.md`](docs/HERDR_FILE_TOOLS.md)) | Mac home |
 | `docs/` | architecture, daily use, phone, troubleshooting, Mac handoff, history | not installed |
 | `archive/` | old code kept as history: the old Mac line of ck-dispatch, ck-herdr v2, ck-smoke | never installed |
 | `verification/` | logs of the PC build checks (git-ignored, local only) | not in git |
