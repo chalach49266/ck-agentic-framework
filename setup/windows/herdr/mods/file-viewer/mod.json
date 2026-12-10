@@ -1,0 +1,6 @@
+{
+  "place": "none",
+  "link_handlers": [
+    { "kind": "file", "pattern": "(?i)\\.(ipynb|pptx|ppt|docx|doc|xlsx|xls|odp|odt|ods)$" }
+  ]
+}

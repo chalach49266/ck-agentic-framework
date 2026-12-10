@@ -57,9 +57,9 @@ exec "$HOME/.cache/puppeteer/chrome-headless-shell/mac_arm-131.0.6778.204/chrome
 
 Check each mod after installing: `herdr-app check ~/.config/herdr-app/mods/<mod>`.
 
-## Porting to the Windows PC (not done yet)
+## Porting to the Windows PC (done 2026-12-10)
 
-`setup/windows/herdr/` does not have these mods yet. The JavaScript is the same on both machines, but the
+The port is in `setup/windows/herdr/`; `setup/windows/herdr/INSTALL_FILE_TOOLS.md` has the install steps, the PC program paths and the key clashes. Office previews need LibreOffice (portable copy). The JavaScript is the same on both machines, but the
 program paths are the Mac's. A port on the PC needs these changes:
 
 1. Copy the seven mod folders into `%USERPROFILE%\.config\herdr-app\mods\`. Add the Files and Search blocks and the
