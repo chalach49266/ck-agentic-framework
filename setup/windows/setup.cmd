@@ -37,6 +37,11 @@ xcopy /E /I /Y "%KIT%herdr\mods\tabs-ck" "%HERDR%\mods\tabs-ck" >nul
 if errorlevel 1 exit /b 1
 xcopy /E /I /Y "%KIT%herdr\mods\pane-ck" "%HERDR%\mods\pane-ck" >nul
 if errorlevel 1 exit /b 1
+rem File tools (docs/HERDR_FILE_TOOLS.md) and the one-time panel fix; main-ck.json uses them.
+for %%M in (file-explorer file-editor editor-links git-diff project-search file-viewer gds-photonforge panels-fix-ck) do (
+  xcopy /E /I /Y "%KIT%herdr\mods\%%M" "%HERDR%\mods\%%M" >nul
+  if errorlevel 1 exit /b 1
+)
 call :copy_pref "%KIT%herdr\settings.json" "%HERDR%\settings.json"
 if errorlevel 1 exit /b 1
 call :copy_pref "%KIT%herdr\keys.json" "%HERDR%\keys.json"
@@ -49,6 +54,10 @@ for %%F in ("%KIT%herdr\themes\*.json") do (
 )
 rem Use the ck look (green done, yellow needs-you, agents-ck, tabs-ck) when Herdr is installed; best effort.
 if exist "%LOCALAPPDATA%\Programs\herdr-app\herdr-app.exe" "%LOCALAPPDATA%\Programs\herdr-app\herdr-app.exe" do layout.switch --name main-ck >nul 2>&1
+rem Herdr's first-run welcome can save an empty panel list: no Files or Changes button in the tab bar.
+rem Opening panels-fix-ck turns both on (it keeps other panels); opening it again closes it. Needs the Herdr window open.
+if exist "%LOCALAPPDATA%\Programs\herdr-app\herdr-app.exe" "%LOCALAPPDATA%\Programs\herdr-app\herdr-app.exe" do mod.open --name panels-fix-ck >nul 2>&1
+if exist "%LOCALAPPDATA%\Programs\herdr-app\herdr-app.exe" "%LOCALAPPDATA%\Programs\herdr-app\herdr-app.exe" do mod.open --name panels-fix-ck >nul 2>&1
 set "USER_PATH="
 for /f "tokens=2,*" %%A in ('reg query HKCU\Environment /v Path 2^>nul') do set "USER_PATH=%%B"
 rem Quoted echo keeps spaces and ampersands in the existing PATH as data.
@@ -71,6 +80,7 @@ echo DRY-RUN ENSURE user PATH includes "%BIN%" using reg.exe
 for /R "%KIT%herdr" %%F in (*) do echo DRY-RUN COPY "%%F" under "%HERDR%" keeping its relative folder
 echo DRY-RUN BACKUP changed settings.json, keys.json and themes to .bak if no backup exists
 echo DRY-RUN SWITCH Herdr to main-ck layout if the app is installed
+echo DRY-RUN OPEN and close the panels-fix-ck mod so the tab bar shows Files and Changes
 :wsl
 rem bash receives the kit path as an argument; wslpath handles Windows paths; strip WSL share prefixes for a Linux clone.
 wsl.exe -d Ubuntu --exec bash -c "kit=$(wslpath -u \"$1\"); kit=${kit#//wsl.localhost/Ubuntu}; kit=${kit#//wsl$/Ubuntu}; exec bash \"$kit/setup.sh\" --yes --win-user \"$2\" --phd-root \"$3\" $4" setup "%~dp0." "%WIN_USER%" "%PHD_ROOT%" "%DRY_ARG%"

@@ -9,7 +9,7 @@ port="$HOME/PhD_local/ck-agentic-framework/setup/windows/herdr"
 live="$(wslpath "$(cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')")/.config/herdr-app"
 backup="$live/file-tools-backups"
 suffix=".bak-2026-12-10"
-mods=(file-explorer file-editor editor-links git-diff project-search file-viewer gds-photonforge)
+mods=(file-explorer file-editor editor-links git-diff project-search file-viewer gds-photonforge panels-fix-ck)
 
 mkdir -p -- "$backup/mods"
 for config in layouts/main-ck.json keys.json; do
@@ -32,6 +32,21 @@ cp -- "$port/keys.json" "$live/keys.json"
 ```
 
 Select `main-ck` in Herdr. It loads Files, the Project Search panel, and the file link handlers. The first backup is kept if the block is run again.
+
+## Files and Changes buttons in the tab bar
+
+Herdr's first-run welcome has a page "Choose your panels". If no panel is turned on there, it saves an empty
+`workspace.panels` list and the tab bar shows no Files or Changes button (project-search later adds only `search`).
+Herdr keeps this list in memory and writes it back, so editing `shared.json` does not stick. The `panels-fix-ck` mod
+sets it from inside Herdr: copy `mods/panels-fix-ck`, then, with the Herdr window open, run
+
+```
+herdr-app do mod.open --name panels-fix-ck
+herdr-app do mod.open --name panels-fix-ck
+```
+
+The first call turns on Files and Changes (other panels stay) and shows the old and new list; the second closes it.
+`setup/windows/setup.cmd` does both steps.
 
 ## Programs
 
